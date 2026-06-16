@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercícios DOM JavaScript</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    transition: 0.3s;
+}
+
+section{
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+button{
+    margin: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+input{
+    padding: 5px;
+    margin: 5px;
+}
+
+img{
+    width: 200px;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1 id="titulo">Título Original</h1>
+
+<section>
+    <h2>1 e 2 - Alterar Título e Fundo Azul</h2>
+    <button onclick="alterarTitulo()">Alterar Título</button>
+    <button onclick="document.body.style.backgroundColor='blue'">
+        Fundo Azul
+    </button>
+</section>
+
+<section>
+    <h2>3 - Aumentar Fonte do Parágrafo</h2>
+    <p id="paragrafoFonte">Este texto terá tamanho 30px.</p>
+    <button onclick="aumentarFonte()">Aumentar Fonte</button>
+</section>
+
+<section>
+    <h2>4 - Esconder Segundo Parágrafo</h2>
+    <p>Primeiro Parágrafo</p>
+    <p id="segundoParagrafo">Segundo Parágrafo</p>
+    <button onclick="esconderParagrafo()">
+        Esconder Segundo
+    </button>
+</section>
+
+<section>
+    <h2>5 - Alerta</h2>
+    <button onclick="alert('Botão pressionado!')">
+        Mostrar Alerta
+    </button>
+</section>
+
+<section>
+    <h2>6 - Mostrar Texto Digitado</h2>
+    <input type="text" id="textoUsuario">
+    <button onclick="mostrarTexto()">Mostrar</button>
+    <p id="resultadoTexto"></p>
+</section>
+
+<section>
+    <h2>7 - Adicionar Item na Lista</h2>
+    <ul id="listaItens"></ul>
+    <button onclick="adicionarItem()">
+        Adicionar Item
+    </button>
+</section>
+
+<section>
+    <h2>8 - Mudar Cor de Fundo</h2>
+    <button onclick="mudarCor('red')">Vermelho</button>
+    <button onclick="mudarCor('green')">Verde</button>
+    <button onclick="mudarCor('yellow')">Amarelo</button>
+</section>
+
+<section>
+    <h2>9 - Contador</h2>
+    <h3 id="contador">0</h3>
+    <button onclick="somar()">+1</button>
+</section>
+
+<section>
+    <h2>10 - Mostrar/Esconder Imagem</h2>
+    <button onclick="toggleImagem()">Mostrar/Esconder</button>
+    <br>
+    <img
+        id="imagem"
+        src="https://picsum.photos/300"
+        alt="Imagem">
+</section>
+
+<section>
+    <h2>11 - Formulário</h2>
+
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="number" id="idade" placeholder="Idade">
+
+    <button onclick="enviarFormulario()">
+        Enviar
+    </button>
+
+    <div id="dadosFormulario"></div>
+</section>
+
+<section>
+    <h2>12 - Mudar Todos os Parágrafos para Verde</h2>
+
+    <p class="verde">Parágrafo 1</p>
+    <p class="verde">Parágrafo 2</p>
+    <p class="verde">Parágrafo 3</p>
+
+    <button onclick="paragrafosVerdes()">
+        Mudar Cor
+    </button>
+</section>
+
+<section>
+    <h2>13 - Relógio Digital</h2>
+    <h1 id="relogio"></h1>
+</section>
+
+<section>
+    <h2>14 - Contador de Caracteres</h2>
+
+    <input
+        type="text"
+        id="campoCaracteres"
+        placeholder="Digite algo">
+
+    <p id="qtdCaracteres">
+        0 caracteres
+    </p>
+</section>
+
+<section>
+    <h2>15 - Lista de Tarefas</h2>
+
+    <input
+        type="text"
+        id="novaTarefa"
+        placeholder="Digite uma tarefa">
+
+    <button onclick="adicionarTarefa()">
+        Adicionar
+    </button>
+
+    <ul id="listaTarefas"></ul>
+</section>
+
+<script>
+
+// 1
+function alterarTitulo(){
+    document.getElementById("titulo").innerText =
+    "Bem-vindo ao DOM";
+}
+
+// 3
+function aumentarFonte(){
+    document.getElementById("paragrafoFonte")
+    .style.fontSize = "30px";
+}
+
+// 4
+function esconderParagrafo(){
+    document.getElementById("segundoParagrafo")
+    .style.display = "none";
+}
+
+// 6
+function mostrarTexto(){
+    document.getElementById("resultadoTexto")
+    .innerText =
+    document.getElementById("textoUsuario").value;
+}
+
+// 7
+function adicionarItem(){
+    let li = document.createElement("li");
+    li.innerText = "Novo Item";
+
+    document.getElementById("listaItens")
+    .appendChild(li);
+}
+
+// 8
+function mudarCor(cor){
+    document.body.style.backgroundColor = cor;
+}
+
+// 9
+let numero = 0;
+
+function somar(){
+    numero++;
+
+    document.getElementById("contador")
+    .innerText = numero;
+}
+
+// 10
+function toggleImagem(){
+    let img =
+    document.getElementById("imagem");
+
+    if(img.style.display == "none"){
+        img.style.display = "block";
+    }else{
+        img.style.display = "none";
+    }
+}
+
+// 11
+function enviarFormulario(){
+    let nome =
+    document.getElementById("nome").value;
+
+    let idade =
+    document.getElementById("idade").value;
+
+    document.getElementById("dadosFormulario")
+    .innerHTML =
+    "<b>Nome:</b> " + nome +
+    "<br><b>Idade:</b> " + idade;
+}
+
+// 12
+function paragrafosVerdes(){
+
+    let paragrafos =
+    document.querySelectorAll(".verde");
+
+    for(let i = 0; i < paragrafos.length; i++){
+        paragrafos[i].style.color = "green";
+    }
+}
+
+// 13
+setInterval(() => {
+
+    let agora = new Date();
+
+    document.getElementById("relogio")
+    .innerText = agora.toLocaleTimeString();
+
+},1000);
+
+// 14
+document.getElementById("campoCaracteres")
+.addEventListener("input", function(){
+
+    document.getElementById("qtdCaracteres")
+    .innerText =
+    this.value.length + " caracteres";
+
+});
+
+// 15
+function adicionarTarefa(){
+
+    let texto =
+    document.getElementById("novaTarefa").value;
+
+    if(texto == "") return;
+
+    let li = document.createElement("li");
+    li.innerText = texto;
+
+    document.getElementById("listaTarefas")
+    .appendChild(li);
+
+    document.getElementById("novaTarefa").value = "";
+}
+
+</script>
+
+</body>
+</html>
